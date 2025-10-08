@@ -1,0 +1,53 @@
+<div class="container-fluid">
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><%= category && category.id ? 'Edit Category' : 'Add New Category' %></h4>
+    <a href="/category" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-arrow-left me-1"></i> Back to Categories
+    </a>
+  </div>
+
+  <!-- Flash Messages -->
+  <% if (flash && flash.success) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= flash.success %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  <% } %>
+
+  <% if (flash && flash.error) { %>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <%= flash.error %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  <% } %>
+
+  <!-- Category Form -->
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <form action="<%= category && category.id ? '/admin/category/update' : '/admin/category/create' %>" method="POST" autocomplete="off">
+        <input type="hidden" name="id" value="<%= category ? category.id : '' %>">
+        <div class="mb-3">
+          <label for="name" class="form-label">Category Name</label>
+          <input type="text" class="form-control" id="name" name="name" placeholder="Enter category name" value="<%= category ? category.name : '' %>" required>
+        </div>
+
+        <div class="d-flex justify-content-end">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-save me-1"></i> <%= category && category.id ? 'Update' : 'Create' %> Category
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<% if (typeof scripts === 'undefined') { %>
+<% scripts = '' %>
+<% } %>
+
+<% scripts += `
+<script>
+  console.log('Category form page loaded');
+</script>
+` %>

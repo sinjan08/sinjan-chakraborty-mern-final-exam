@@ -1,0 +1,75 @@
+<div class="container-fluid">
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">Categories</h4>
+    <a href="/admin/category/new" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-lg me-1"></i> Add Category
+    </a>
+  </div>
+
+  <!-- Flash messages -->
+  <% if (flash && flash.success) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= flash.success %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  <% } else if (flash && flash.error) { %>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <%= flash.error %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  <% } %>
+
+
+  <!-- Categories Table -->
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 60px;">#</th>
+            <th>Name</th>
+            <th>Slug</th>
+            <th style="width: 150px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (categories && categories.length > 0) { %>
+          <% categories.forEach((cat, index) => { %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= cat.name %></td>
+            <td><%= cat.slug || '-' %></td>
+            <td class="table-actions">
+              <a href="/admin/category/edit/<%= cat._id %>" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <a href="#" data-delete-url="/admin/category/delete/<%= cat._id %>" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </a>
+            </td>
+          </tr>
+          <% }) %>
+          <% } else { %>
+          <tr>
+            <td colspan="4" class="text-center text-muted py-4">
+              <i class="bi bi-inbox me-2"></i> No categories found
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<% if (typeof scripts === 'undefined') { %>
+<% scripts = '' %>
+<% } %>
+
+<% scripts += `
+<script>
+  // Confirm delete logic handled globally (in layout)
+  console.log('Categories page loaded');
+</script>
+` %>
